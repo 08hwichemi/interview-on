@@ -8,6 +8,8 @@
 // 교육청 양식이 바뀌면 관리자가 새 양식에 자리표를 다시 쳐서 «데이터 관리 → 면접 후기 양식» 에 올리면 됩니다.
 // 올린 양식이 없으면 앱에 들어 있는 기본 양식(assets/hwpx/hugi-template.hwpx — 2025학년도 자연계열 양식에서
 // 학생 내용을 지우고 자리표를 넣은 것)을 씁니다. 자연·인문·예체능은 제목만 달라서 {{계열}} 하나로 씁니다.
+// 2026-12-07 교육청 2027학년도 양식(자연·인문)과 견주어 봄 — 표 짜임 · 칸 크기는 그대로이고, 바뀐 글은
+// «특이 사항» → «중점 사항» 하나뿐이라 기본 양식에서도 그 두 글자만 고쳤습니다. 학년도는 {{학년도}} 로 저절로 2027.
 //
 // ── hwpx 는 압축(zip) 안의 XML 입니다 ──
 // 한글 파일은 서버가 아니라 **브라우저에서** 만듭니다(JSZip). 서버에는 학생이 쓴 글자만 있습니다.
@@ -854,7 +856,7 @@ async function hugiAdminPaint() {
     var t = await hugiGetTemplate(true);
     box.innerHTML = t.from === 'school'
       ? '지금 쓰는 양식: <b>' + esc(t.name || '올린 양식') + '</b> (' + esc(String(t.updated_at || '').slice(0, 10)) + ' 올림)'
-      : '지금 쓰는 양식: <b>기본 양식</b> (2025학년도 합격사례 양식에 자리표를 넣은 것)';
+      : '지금 쓰는 양식: <b>기본 양식</b> (2027학년도 합격사례 양식에 자리표를 넣은 것)';
     document.getElementById('btn-hugi-reset').hidden = t.from !== 'school';
   } catch (e) { box.textContent = '양식을 확인하지 못했습니다: ' + e.message; }
 }
